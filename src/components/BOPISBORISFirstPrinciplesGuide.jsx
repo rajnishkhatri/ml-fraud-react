@@ -18,6 +18,13 @@ import React, { useState, useEffect } from 'react';
 // GitHub URL for companion markdown document
 const COMPANION_MD_BASE_URL = 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/bopis-boris-first-principles-companion.md';
 
+// Supplementary deep dive URLs
+const SUPPLEMENTARY_URLS = {
+  graphsage: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/supplementaryExplanations/01_graphsage_fraud_detection.md',
+  shap: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/supplementaryExplanations/02_shap_explainability.md',
+  evaluationMetrics: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/supplementaryExplanations/evaluation-metrics-bopis-boris-deep-dive.md',
+};
+
 // Reference Link Component for consistent styling and linking
 const ReferenceLink = ({ section, anchor, children, tooltip, className = "" }) => {
   const url = `${COMPANION_MD_BASE_URL}${anchor ? `#${anchor}` : ''}`;
@@ -43,6 +50,110 @@ const ReferenceLink = ({ section, anchor, children, tooltip, className = "" }) =
     </div>
   );
 };
+
+// Supplementary Link Component for deep dive documents
+const SupplementaryLink = ({ docKey, anchor, children, tooltip, className = "" }) => {
+  const baseUrl = SUPPLEMENTARY_URLS[docKey] || '';
+  const url = `${baseUrl}${anchor ? `#${anchor}` : ''}`;
+
+  return (
+    <div className="group relative inline-block">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded-lg border border-emerald-600/50 bg-emerald-900/20 text-emerald-300 hover:text-emerald-100 hover:border-emerald-500 transition-all duration-200 hover:bg-emerald-800/30 ${className}`}
+        title={tooltip || `Deep Dive: ${docKey}`}
+      >
+        <span className="text-xs">🔬</span>
+        {children}
+        <span className="text-xs opacity-70">↗</span>
+      </a>
+      {tooltip && (
+        <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 text-xs text-slate-200 bg-slate-900 border border-slate-700 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
+          {tooltip}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Expandable Deep Dive Panel Component
+const DeepDivePanel = ({ title, icon, color = "emerald", defaultExpanded = false, children }) => {
+  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+
+  const colorClasses = {
+    emerald: {
+      border: 'border-emerald-500/50',
+      bg: 'bg-emerald-900/20',
+      text: 'text-emerald-400',
+      hoverBg: 'hover:bg-emerald-900/30',
+      headerBg: 'bg-emerald-900/30',
+    },
+    violet: {
+      border: 'border-violet-500/50',
+      bg: 'bg-violet-900/20',
+      text: 'text-violet-400',
+      hoverBg: 'hover:bg-violet-900/30',
+      headerBg: 'bg-violet-900/30',
+    },
+    cyan: {
+      border: 'border-cyan-500/50',
+      bg: 'bg-cyan-900/20',
+      text: 'text-cyan-400',
+      hoverBg: 'hover:bg-cyan-900/30',
+      headerBg: 'bg-cyan-900/30',
+    },
+    pink: {
+      border: 'border-pink-500/50',
+      bg: 'bg-pink-900/20',
+      text: 'text-pink-400',
+      hoverBg: 'hover:bg-pink-900/30',
+      headerBg: 'bg-pink-900/30',
+    },
+  };
+
+  const styles = colorClasses[color] || colorClasses.emerald;
+
+  return (
+    <div className={`rounded-xl border ${styles.border} ${styles.bg} overflow-hidden`}>
+      <button
+        onClick={() => setIsExpanded(!isExpanded)}
+        className={`w-full px-5 py-4 flex items-center justify-between ${styles.headerBg} ${styles.hoverBg} transition-colors`}
+      >
+        <div className="flex items-center gap-3">
+          <span className="text-lg">{icon}</span>
+          <span className={`font-semibold ${styles.text}`}>{title}</span>
+          <span className="text-xs text-slate-500 bg-slate-800/50 px-2 py-0.5 rounded">Deep Dive</span>
+        </div>
+        <span className={`${styles.text} transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>
+          ▼
+        </span>
+      </button>
+
+      {isExpanded && (
+        <div className="px-5 py-4 border-t border-slate-700/30">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Code Block Component for displaying code snippets
+const CodeBlock = ({ language = "python", title, children }) => (
+  <div className="rounded-lg overflow-hidden bg-slate-900/70 border border-slate-700/50">
+    {title && (
+      <div className="px-4 py-2 bg-slate-800/50 border-b border-slate-700/50 flex items-center gap-2">
+        <span className="text-xs text-slate-500">{language}</span>
+        <span className="text-xs text-slate-400">{title}</span>
+      </div>
+    )}
+    <pre className="p-4 text-xs text-slate-300 font-mono overflow-x-auto">
+      <code>{children}</code>
+    </pre>
+  </div>
+);
 
 const BOPISBORISFirstPrinciplesGuide = ({ onBack }) => {
   const [activePhase, setActivePhase] = useState(0);
@@ -972,6 +1083,101 @@ const BOPISBORISFirstPrinciplesGuide = ({ onBack }) => {
             </p>
           </div>
         </div>
+
+        {/* GraphSAGE Deep Dive Panel */}
+        <div className="mt-6">
+          <DeepDivePanel title="GraphSAGE Implementation Details" icon="🕸️" color="violet">
+            <div className="space-y-6">
+              {/* Real-World Example */}
+              <div>
+                <h5 className="text-violet-400 font-medium mb-3">Real-World Example: Mule Network Detection</h5>
+                <div className="bg-slate-900/60 rounded-lg p-4">
+                  <p className="text-slate-300 text-sm mb-3">
+                    A fraud ring operates 15 synthetic accounts placing BOPIS orders at 3 pickup hubs.
+                    Per-transaction models see each transaction independently, but GraphSAGE sees:
+                  </p>
+                  <div className="grid md:grid-cols-3 gap-3 mb-4">
+                    <div className="bg-slate-800/50 p-3 rounded border border-violet-500/30">
+                      <span className="text-violet-400 text-xs block mb-1">Device Connections</span>
+                      <span className="text-slate-200 text-sm">5 accounts → 1 device</span>
+                    </div>
+                    <div className="bg-slate-800/50 p-3 rounded border border-violet-500/30">
+                      <span className="text-violet-400 text-xs block mb-1">Pickup Hub Overlap</span>
+                      <span className="text-slate-200 text-sm">15 accounts → 3 locations</span>
+                    </div>
+                    <div className="bg-slate-800/50 p-3 rounded border border-violet-500/30">
+                      <span className="text-violet-400 text-xs block mb-1">IP Address Cluster</span>
+                      <span className="text-slate-200 text-sm">15 accounts → 2 IP ranges</span>
+                    </div>
+                  </div>
+                  <p className="text-emerald-400 text-sm">
+                    Result: All 15 accounts flagged as connected, enabling ring-level blocking.
+                  </p>
+                </div>
+              </div>
+
+              {/* Production Code Snippet */}
+              <div>
+                <h5 className="text-violet-400 font-medium mb-3">Production Architecture</h5>
+                <CodeBlock language="python" title="bopis_fraud_gnn.py">
+{`class BOPISFraudGNN(torch.nn.Module):
+    """GraphSAGE for BOPIS/BORIS fraud ring detection."""
+
+    def __init__(self, in_channels=32, hidden=64, out_channels=2):
+        super().__init__()
+        self.conv1 = SAGEConv(in_channels, hidden, aggr='mean')
+        self.conv2 = SAGEConv(hidden, hidden, aggr='mean')
+        self.conv3 = SAGEConv(hidden, out_channels)
+
+    def forward(self, x, edge_index, edge_attr=None):
+        # 2-hop neighborhood aggregation
+        x = self.conv1(x, edge_index).relu()
+        x = F.dropout(x, p=0.5, training=self.training)
+        x = self.conv2(x, edge_index).relu()
+        x = self.conv3(x, edge_index)
+        return F.log_softmax(x, dim=1)`}
+                </CodeBlock>
+              </div>
+
+              {/* Failure Cases */}
+              <div>
+                <h5 className="text-violet-400 font-medium mb-3">Known Failure Cases</h5>
+                <div className="space-y-3">
+                  <div className="bg-red-900/20 border border-red-700/30 rounded-lg p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-red-400 text-sm font-medium">Family Sharing False Positives</span>
+                      <span className="text-xs text-slate-500 bg-slate-800/50 px-2 py-0.5 rounded">Common</span>
+                    </div>
+                    <p className="text-slate-400 text-xs">
+                      Legitimate families sharing devices/addresses trigger ring detection.
+                      <span className="text-emerald-400 ml-1">Mitigation: Account linkage verification, relationship modeling.</span>
+                    </p>
+                  </div>
+                  <div className="bg-orange-900/20 border border-orange-700/30 rounded-lg p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-orange-400 text-sm font-medium">Temporal Evasion</span>
+                      <span className="text-xs text-slate-500 bg-slate-800/50 px-2 py-0.5 rounded">Adaptive Fraud</span>
+                    </div>
+                    <p className="text-slate-400 text-xs">
+                      Sophisticated rings rotate devices/IPs to break graph connections.
+                      <span className="text-emerald-400 ml-1">Mitigation: Time-windowed graph construction, behavioral fingerprinting.</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Deep Dive Link */}
+              <div className="flex gap-3 pt-2">
+                <SupplementaryLink docKey="graphsage" tooltip="Complete GraphSAGE tutorial with code examples">
+                  Full GraphSAGE Guide
+                </SupplementaryLink>
+                <SupplementaryLink docKey="graphsage" anchor="failure-case-studies" tooltip="Edge cases and mitigations">
+                  Failure Case Studies
+                </SupplementaryLink>
+              </div>
+            </div>
+          </DeepDivePanel>
+        </div>
       </div>
     </div>
   );
@@ -1094,6 +1300,152 @@ const BOPISBORISFirstPrinciplesGuide = ({ onBack }) => {
               </ul>
             </div>
           </div>
+        </div>
+
+        {/* SHAP Deep Dive Panel */}
+        <div className="mt-6">
+          <DeepDivePanel title="SHAP Implementation & Production Patterns" icon="🔍" color="pink">
+            <div className="space-y-6">
+              {/* Waterfall Visualization */}
+              <div>
+                <h5 className="text-pink-400 font-medium mb-3">SHAP Waterfall: How Scores Are Built</h5>
+                <div className="bg-slate-900/60 rounded-lg p-4">
+                  <p className="text-slate-300 text-sm mb-3">
+                    SHAP values are <strong className="text-pink-300">additive</strong>: Baseline + all SHAP values = Final prediction
+                  </p>
+                  <div className="bg-slate-800/60 rounded p-3 font-mono text-xs space-y-1">
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Baseline (avg fraud rate)</span>
+                      <span className="text-blue-400">0.15</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">+ bopis_count_7d = 5</span>
+                      <span className="text-red-400">+0.142</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">+ amount_deviation = 3.2σ</span>
+                      <span className="text-red-400">+0.098</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">+ device_age = 2 days</span>
+                      <span className="text-red-400">+0.087</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">+ pickup_distance = 287mi</span>
+                      <span className="text-red-400">+0.076</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">+ other factors...</span>
+                      <span className="text-red-400">+0.317</span>
+                    </div>
+                    <div className="border-t border-slate-600 pt-1 mt-1 flex justify-between font-semibold">
+                      <span className="text-pink-400">= Final Prediction</span>
+                      <span className="text-pink-400">0.87</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Explainer Selection */}
+              <div>
+                <h5 className="text-pink-400 font-medium mb-3">Choosing the Right SHAP Explainer</h5>
+                <div className="grid md:grid-cols-3 gap-3">
+                  <div className="bg-emerald-900/20 border border-emerald-500/30 rounded-lg p-3">
+                    <span className="text-emerald-400 text-sm font-medium block mb-1">TreeExplainer</span>
+                    <span className="text-xs text-slate-400">XGBoost, LightGBM, Random Forest</span>
+                    <div className="mt-2 text-xs">
+                      <span className="text-emerald-300">Fast, Exact</span>
+                    </div>
+                  </div>
+                  <div className="bg-violet-900/20 border border-violet-500/30 rounded-lg p-3">
+                    <span className="text-violet-400 text-sm font-medium block mb-1">LinearExplainer</span>
+                    <span className="text-xs text-slate-400">Logistic Regression, Linear SVM</span>
+                    <div className="mt-2 text-xs">
+                      <span className="text-violet-300">Fast, Exact</span>
+                    </div>
+                  </div>
+                  <div className="bg-orange-900/20 border border-orange-500/30 rounded-lg p-3">
+                    <span className="text-orange-400 text-sm font-medium block mb-1">KernelExplainer</span>
+                    <span className="text-xs text-slate-400">Any model (neural networks, etc.)</span>
+                    <div className="mt-2 text-xs">
+                      <span className="text-orange-300">Slower, Approximate</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* GDPR-Compliant Format */}
+              <div>
+                <h5 className="text-pink-400 font-medium mb-3">GDPR-Compliant Customer Explanation</h5>
+                <div className="bg-slate-900/60 rounded-lg p-4">
+                  <CodeBlock language="python" title="gdpr_explanation_format.py">
+{`def format_gdpr_explanation(explanation: SHAPExplanation) -> str:
+    """Format GDPR-compliant explanation for customer."""
+    feature_descriptions = {
+        'bopis_count_7d': 'recent pickup order frequency',
+        'pickup_distance_miles': 'distance between billing and pickup',
+        'device_age_days': 'how recently your device was registered',
+    }
+
+    lines = [f"Your transaction was {explanation.decision}d due to:"]
+    for contrib in explanation.top_contributors[:3]:
+        desc = feature_descriptions.get(contrib['feature'], contrib['feature'])
+        direction = "higher" if contrib['direction'] == 'increased' else "lower"
+        lines.append(f"• Your {desc} resulted in {direction} risk")
+
+    lines.extend([
+        "",
+        "You have the right to:",
+        "• Request human review of this decision",
+        "• Contest through our appeals process",
+    ])
+    return "\\n".join(lines)`}
+                  </CodeBlock>
+                </div>
+              </div>
+
+              {/* Common Mistakes */}
+              <div>
+                <h5 className="text-pink-400 font-medium mb-3">Common SHAP Mistakes to Avoid</h5>
+                <div className="space-y-3">
+                  <div className="bg-red-900/20 border border-red-700/30 rounded-lg p-3 flex gap-3">
+                    <span className="text-red-400 text-lg">✗</span>
+                    <div>
+                      <span className="text-red-400 text-sm font-medium block">Confusing Feature Importance with SHAP</span>
+                      <span className="text-slate-400 text-xs">Feature importance is global; SHAP is per-prediction.</span>
+                    </div>
+                  </div>
+                  <div className="bg-red-900/20 border border-red-700/30 rounded-lg p-3 flex gap-3">
+                    <span className="text-red-400 text-lg">✗</span>
+                    <div>
+                      <span className="text-red-400 text-sm font-medium block">Wrong Baseline</span>
+                      <span className="text-slate-400 text-xs">Use explainer.expected_value, not arbitrary 0.5.</span>
+                    </div>
+                  </div>
+                  <div className="bg-red-900/20 border border-red-700/30 rounded-lg p-3 flex gap-3">
+                    <span className="text-red-400 text-lg">✗</span>
+                    <div>
+                      <span className="text-red-400 text-sm font-medium block">Not Verifying Additivity</span>
+                      <span className="text-slate-400 text-xs">Always check: baseline + sum(SHAP) = prediction.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Deep Dive Links */}
+              <div className="flex gap-3 pt-2">
+                <SupplementaryLink docKey="shap" tooltip="Complete SHAP implementation guide">
+                  Full SHAP Guide
+                </SupplementaryLink>
+                <SupplementaryLink docKey="shap" anchor="common-mistakes-to-avoid" tooltip="Detailed mistake analysis with code fixes">
+                  Common Mistakes
+                </SupplementaryLink>
+                <SupplementaryLink docKey="shap" anchor="production-implementation" tooltip="Production-ready FraudSHAPExplainer class">
+                  Production Code
+                </SupplementaryLink>
+              </div>
+            </div>
+          </DeepDivePanel>
         </div>
       </div>
 
@@ -1298,6 +1650,156 @@ const BOPISBORISFirstPrinciplesGuide = ({ onBack }) => {
               </div>
             )}
           </div>
+        </div>
+
+        {/* Evaluation Metrics Deep Dive */}
+        <div className={`bg-slate-800/50 rounded-xl p-8 border border-slate-700/50 transition-all duration-500 ${animatedItems.includes(5) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+          <h3 className="text-xl font-semibold text-slate-100 mb-6 flex items-center gap-3">
+            <span className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-sm">📊</span>
+            Evaluation Metrics for Production
+            <SupplementaryLink docKey="evaluationMetrics" tooltip="Complete metrics deep dive">
+              Full Guide
+            </SupplementaryLink>
+          </h3>
+
+          <DeepDivePanel title="Metrics Decision Framework" icon="📈" color="cyan">
+            <div className="space-y-6">
+              {/* Metrics Comparison Matrix */}
+              <div>
+                <h5 className="text-cyan-400 font-medium mb-3">Which Metric Answers Which Question?</h5>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-slate-700">
+                        <th className="text-left py-2 text-slate-400">Metric</th>
+                        <th className="text-left py-2 text-slate-400">Business Question</th>
+                        <th className="text-left py-2 text-slate-400">Target</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-slate-300">
+                      <tr className="border-b border-slate-800">
+                        <td className="py-2"><span className="text-cyan-400">AUC-ROC</span></td>
+                        <td>"Can the model rank fraudsters above legitimate customers?"</td>
+                        <td className="text-emerald-400">&gt;0.95</td>
+                      </tr>
+                      <tr className="border-b border-slate-800">
+                        <td className="py-2"><span className="text-cyan-400">AUC-PR</span></td>
+                        <td>"How well does it perform on the rare fraud class?"</td>
+                        <td className="text-emerald-400">&gt;0.50</td>
+                      </tr>
+                      <tr className="border-b border-slate-800">
+                        <td className="py-2"><span className="text-cyan-400">Precision@k</span></td>
+                        <td>"Of the k riskiest we review, how many are fraud?"</td>
+                        <td className="text-emerald-400">&gt;0.70</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2"><span className="text-cyan-400">Recall@FPR@k</span></td>
+                        <td>"At fixed FPR, how many fraudsters do we catch?"</td>
+                        <td className="text-emerald-400">&gt;0.60</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Decision Tree Diagram */}
+              <div>
+                <h5 className="text-cyan-400 font-medium mb-3">When to Use Which Metric</h5>
+                <div className="bg-slate-900/60 rounded-lg p-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-slate-500">🔀</span>
+                      <span className="text-slate-300">Comparing models?</span>
+                      <span className="text-cyan-400">→ AUC-ROC</span>
+                    </div>
+                    <div className="flex items-center gap-3 pl-6">
+                      <span className="text-slate-500">🔀</span>
+                      <span className="text-slate-300">Class imbalanced (1% fraud)?</span>
+                      <span className="text-cyan-400">→ AUC-PR</span>
+                    </div>
+                    <div className="flex items-center gap-3 pl-6">
+                      <span className="text-slate-500">🔀</span>
+                      <span className="text-slate-300">Limited analyst capacity?</span>
+                      <span className="text-pink-400">→ Precision@k</span>
+                    </div>
+                    <div className="flex items-center gap-3 pl-6">
+                      <span className="text-slate-500">🔀</span>
+                      <span className="text-slate-300">FPR constraint (customer experience)?</span>
+                      <span className="text-violet-400">→ Recall@FPR</span>
+                    </div>
+                    <div className="flex items-center gap-3 pl-6">
+                      <span className="text-slate-500">🔀</span>
+                      <span className="text-slate-300">Production deployment?</span>
+                      <span className="text-emerald-400">→ ALL METRICS</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* BOPIS vs BORIS Targets */}
+              <div>
+                <h5 className="text-cyan-400 font-medium mb-3">BOPIS vs BORIS: Different Metrics, Different Targets</h5>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="bg-slate-900/60 rounded-lg p-4 border border-cyan-500/30">
+                    <span className="text-cyan-400 text-sm font-medium block mb-2">BOPIS (Pick-Up)</span>
+                    <ul className="text-slate-300 text-xs space-y-1">
+                      <li>• Primary: <span className="text-pink-400">Recall@FPR=0.01</span> (catch before pickup)</li>
+                      <li>• Secondary: <span className="text-cyan-400">Precision@50</span></li>
+                      <li>• Detection window: 2-4 hours</li>
+                      <li>• FP cost: High (blocks legitimate pickup)</li>
+                    </ul>
+                  </div>
+                  <div className="bg-slate-900/60 rounded-lg p-4 border border-violet-500/30">
+                    <span className="text-violet-400 text-sm font-medium block mb-2">BORIS (Return)</span>
+                    <ul className="text-slate-300 text-xs space-y-1">
+                      <li>• Primary: <span className="text-pink-400">Precision@k</span> (analyst capacity)</li>
+                      <li>• Secondary: <span className="text-cyan-400">Recall@FPR=0.05</span></li>
+                      <li>• Detection window: Days to weeks</li>
+                      <li>• FP cost: Moderate (flags for review)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Cost-Sensitive Evaluation */}
+              <div>
+                <h5 className="text-cyan-400 font-medium mb-3">Cost-Sensitive Evaluation</h5>
+                <div className="bg-slate-900/60 rounded-lg p-4">
+                  <p className="text-slate-300 text-sm mb-3">
+                    Traditional metrics treat all errors equally. In fraud, they're not:
+                  </p>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="bg-red-900/20 border border-red-700/30 rounded p-3">
+                      <span className="text-red-400 text-sm font-medium block mb-1">False Negative (Missed Fraud)</span>
+                      <span className="text-xs text-slate-400">Cost: $400 + $25 chargeback = </span>
+                      <span className="text-red-400 text-xs font-bold">$425</span>
+                    </div>
+                    <div className="bg-orange-900/20 border border-orange-700/30 rounded p-3">
+                      <span className="text-orange-400 text-sm font-medium block mb-1">False Positive (Blocked Legitimate)</span>
+                      <span className="text-xs text-slate-400">Cost: $5 review + $50 friction = </span>
+                      <span className="text-orange-400 text-xs font-bold">$55</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-400 mt-3">
+                    FN is <span className="text-pink-400 font-bold">7.7x more costly</span> than FP → justifies accepting higher FPR to improve recall.
+                  </p>
+                </div>
+              </div>
+
+              {/* Deep Dive Links */}
+              <div className="flex gap-3 pt-2 flex-wrap">
+                <SupplementaryLink docKey="evaluationMetrics" tooltip="Complete evaluation metrics guide">
+                  Full Metrics Guide
+                </SupplementaryLink>
+                <SupplementaryLink docKey="evaluationMetrics" anchor="cost-sensitive-evaluation" tooltip="Expected loss calculations">
+                  Cost Analysis
+                </SupplementaryLink>
+                <SupplementaryLink docKey="evaluationMetrics" anchor="boris-specific-evaluation" tooltip="BORIS-specific metrics">
+                  BORIS Metrics
+                </SupplementaryLink>
+              </div>
+            </div>
+          </DeepDivePanel>
         </div>
 
         {/* The Irreducible Core */}
@@ -1518,6 +2020,56 @@ const BOPISBORISFirstPrinciplesGuide = ({ onBack }) => {
                   >
                     Regulatory Context
                   </ReferenceLink>
+                </div>
+              </div>
+
+              {/* Supplementary Deep Dives */}
+              <div className="space-y-3 md:col-span-2 lg:col-span-3">
+                <h4 className="text-lg font-medium text-pink-400 border-b border-pink-500/30 pb-2 text-center">
+                  🔬 Supplementary Deep Dives
+                </h4>
+                <p className="text-slate-400 text-xs text-center mb-3">
+                  Extended tutorials with production code, failure cases, and hands-on examples
+                </p>
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="bg-slate-900/40 rounded-lg p-4 border border-violet-500/30">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-violet-400">🕸️</span>
+                      <span className="text-violet-400 font-medium">GraphSAGE</span>
+                    </div>
+                    <p className="text-slate-400 text-xs mb-3">
+                      Fraud ring detection with graph neural networks, mule network examples, and failure mitigations.
+                    </p>
+                    <SupplementaryLink docKey="graphsage" tooltip="Complete GraphSAGE tutorial">
+                      Full Guide
+                    </SupplementaryLink>
+                  </div>
+
+                  <div className="bg-slate-900/40 rounded-lg p-4 border border-pink-500/30">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-pink-400">🔍</span>
+                      <span className="text-pink-400 font-medium">SHAP Explainability</span>
+                    </div>
+                    <p className="text-slate-400 text-xs mb-3">
+                      Production SHAP implementation, GDPR-compliant explanations, and common mistakes to avoid.
+                    </p>
+                    <SupplementaryLink docKey="shap" tooltip="Complete SHAP implementation guide">
+                      Full Guide
+                    </SupplementaryLink>
+                  </div>
+
+                  <div className="bg-slate-900/40 rounded-lg p-4 border border-cyan-500/30">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-cyan-400">📊</span>
+                      <span className="text-cyan-400 font-medium">Evaluation Metrics</span>
+                    </div>
+                    <p className="text-slate-400 text-xs mb-3">
+                      AUC-ROC, AUC-PR, Precision@k, Recall@FPR with cost-sensitive analysis and BOPIS/BORIS targets.
+                    </p>
+                    <SupplementaryLink docKey="evaluationMetrics" tooltip="Complete evaluation metrics deep dive">
+                      Full Guide
+                    </SupplementaryLink>
+                  </div>
                 </div>
               </div>
 
