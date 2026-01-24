@@ -25,6 +25,12 @@ const LandingPage = ({ onNavigate }) => {
       title: 'BOPIS & BORIS Fraud Detection',
       description: 'Buy Online Pick Up / Return In Store—omnichannel fraud first principles',
       icon: '🏪'
+    },
+    {
+      id: 'crypto-fraud',
+      title: 'Crypto Fraud Detection',
+      description: 'Cryptocurrency fraud—blockchain, clustering, GNNs—first principles deep dive',
+      icon: '₿'
     }
   ];
 
