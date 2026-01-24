@@ -3,6 +3,7 @@ import LandingPage from './components/LandingPage.jsx'
 import MLFraudFirstPrinciplesGuide from './components/MLFraudFirstPrinciplesGuide.jsx'
 import StolenCardFraudFirstPrinciplesGuide from './components/StolenCardFraudFirstPrinciplesGuide.jsx'
 import AddressFraudFirstPrinciplesGuide from './components/AddressFraudFirstPrinciplesGuide.jsx'
+import BOPISBORISFirstPrinciplesGuide from './components/BOPISBORISFirstPrinciplesGuide.jsx'
 
 function App() {
   const [currentView, setCurrentView] = useState('landing')
@@ -29,6 +30,10 @@ function App() {
 
   if (currentView === 'address-fraud') {
     return <AddressFraudFirstPrinciplesGuide onBack={handleBack} />
+  }
+
+  if (currentView === 'bopis-boris-fraud') {
+    return <BOPISBORISFirstPrinciplesGuide onBack={handleBack} />
   }
 
   return <LandingPage onNavigate={handleNavigate} />

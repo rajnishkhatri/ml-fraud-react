@@ -19,6 +19,12 @@ const LandingPage = ({ onNavigate }) => {
       title: 'Address Fraud Detection',
       description: 'Address manipulation & shipping fraud detection guide',
       icon: '📦'
+    },
+    {
+      id: 'bopis-boris-fraud',
+      title: 'BOPIS & BORIS Fraud Detection',
+      description: 'Buy Online Pick Up / Return In Store—omnichannel fraud first principles',
+      icon: '🏪'
     }
   ];
 
