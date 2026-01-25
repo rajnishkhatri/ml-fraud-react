@@ -16,15 +16,15 @@ import React, { useState, useEffect } from 'react';
 // ============================================================================
 
 // GitHub URL for companion markdown document
-const COMPANION_MD_BASE_URL = 'https://github.com/rajnishkhatri/ml-fraud-banking/blob/main/docs/banking-fraud-first-principles-companion.md';
+const COMPANION_MD_BASE_URL = 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/banking-fraud-first-principles-companion.md';
 
 // Supplementary deep dive URLs
 const SUPPLEMENTARY_URLS = {
-  graphsage: 'https://github.com/rajnishkhatri/ml-fraud-banking/blob/main/docs/supplementary/01_graphsage_fraud_networks.md',
-  transformers: 'https://github.com/rajnishkhatri/ml-fraud-banking/blob/main/docs/supplementary/02_transformers_behavioral_sequence.md',
-  syntheticIdentity: 'https://github.com/rajnishkhatri/ml-fraud-banking/blob/main/docs/supplementary/03_synthetic_identity_detection.md',
-  evaluationMetrics: 'https://github.com/rajnishkhatri/ml-fraud-banking/blob/main/docs/supplementary/04_evaluation_metrics_deep_dive.md',
-  regulatoryCompliance: 'https://github.com/rajnishkhatri/ml-fraud-banking/blob/main/docs/supplementary/05_regulatory_compliance_sr11_7.md',
+  graphsage: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/supplementaryExplanations/01_graphsage_fraud_detection.md',
+  transformers: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/supplementaryExplanations/02_shap_explainability.md',
+  syntheticIdentity: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/banking-fraud-first-principles-companion.md#3-the-synthetic-identity-paradox-building-a-person-from-pieces',
+  evaluationMetrics: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/evaluation-metrics-bopis-boris-deep-dive.md',
+  regulatoryCompliance: 'https://github.com/rajnishkhatri/ml-fraud-react/blob/main/docs/banking-fraud-first-principles-companion.md#sr-11-7-model-risk-management',
 };
 
 // Reference Link Component for consistent styling and linking
