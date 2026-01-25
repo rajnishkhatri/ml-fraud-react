@@ -37,6 +37,12 @@ const LandingPage = ({ onNavigate }) => {
       title: 'Banking Fraud Detection',
       description: 'Enterprise banking fraud detection—deepfakes, ATO, synthetic identities, GNNs—first principles deep dive',
       icon: '🏦'
+    },
+    {
+      id: 'ato-fraud',
+      title: 'Account Takeover (ATO) Fraud Detection',
+      description: 'Account takeover fraud detection—credential theft, behavioral biometrics, GNNs—first principles deep dive',
+      icon: '🔑'
     }
   ];
 
