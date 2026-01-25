@@ -31,6 +31,12 @@ const LandingPage = ({ onNavigate }) => {
       title: 'Crypto Fraud Detection',
       description: 'Cryptocurrency fraud—blockchain, clustering, GNNs—first principles deep dive',
       icon: '₿'
+    },
+    {
+      id: 'banking-fraud',
+      title: 'Banking Fraud Detection',
+      description: 'Enterprise banking fraud detection—deepfakes, ATO, synthetic identities, GNNs—first principles deep dive',
+      icon: '🏦'
     }
   ];
 
