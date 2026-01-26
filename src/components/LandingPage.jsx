@@ -43,6 +43,12 @@ const LandingPage = ({ onNavigate }) => {
       title: 'Account Takeover (ATO) Fraud Detection',
       description: 'Account takeover fraud detection—credential theft, behavioral biometrics, GNNs—first principles deep dive',
       icon: '🔑'
+    },
+    {
+      id: 'identity-fraud',
+      title: 'Identity Fraud Detection',
+      description: 'Identity fraud detection—synthetic identities, account takeover, thin-file detection—first principles deep dive',
+      icon: '🆔'
     }
   ];
 

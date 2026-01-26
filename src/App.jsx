@@ -7,6 +7,7 @@ import BOPISBORISFirstPrinciplesGuide from './components/BOPISBORISFirstPrincipl
 import CryptoFraudFirstPrinciplesGuide from './components/CryptoFraudFirstPrinciplesGuide.jsx'
 import BankingFraudFirstPrinciplesGuide from './components/BankingFraudFirstPrinciplesGuide.jsx'
 import ATOFirstPrinciplesGuide from './components/ATOFirstPrinciplesGuide_Integrated.jsx'
+import IdentityFraudFirstPrinciplesGuide from './components/IdentityFraudFirstPrinciplesGuide.jsx'
 
 function App() {
   const [currentView, setCurrentView] = useState('landing')
@@ -49,6 +50,10 @@ function App() {
 
   if (currentView === 'ato-fraud') {
     return <ATOFirstPrinciplesGuide onBack={handleBack} />
+  }
+
+  if (currentView === 'identity-fraud') {
+    return <IdentityFraudFirstPrinciplesGuide onBack={handleBack} />
   }
 
   return <LandingPage onNavigate={handleNavigate} />
