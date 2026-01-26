@@ -167,17 +167,241 @@ const CodeBlock = ({ language = "python", title, children }) => (
   </div>
 );
 
-// Mermaid Diagram Placeholder - displays diagram code
-const MermaidDiagram = ({ title, children }) => (
+// SVG Pipeline Diagram - Identity Fraud Detection Pipeline
+const PipelineDiagram = () => (
   <div className="rounded-lg overflow-hidden bg-slate-900/70 border border-slate-700/50">
     <div className="px-4 py-2 bg-slate-800/50 border-b border-slate-700/50 flex items-center gap-2">
       <span className="text-xs">📊</span>
-      <span className="text-xs text-slate-400">{title}</span>
-      <span className="text-xs text-slate-500 ml-auto">mermaid</span>
+      <span className="text-xs text-slate-400">Identity Fraud Detection Pipeline</span>
     </div>
-    <pre className="p-4 text-xs text-slate-300 font-mono overflow-x-auto">
-      <code>{children}</code>
-    </pre>
+    <div className="p-4 overflow-x-auto">
+      <svg viewBox="0 0 800 520" className="w-full min-w-[600px]" style={{ minHeight: '400px' }}>
+        <defs>
+          <marker id="arrowhead-pipe" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <marker id="arrowhead-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#34d399" />
+          </marker>
+          <marker id="arrowhead-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24" />
+          </marker>
+        </defs>
+        
+        {/* Ingestion Layer */}
+        <rect x="20" y="20" width="160" height="120" rx="8" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="5,5" />
+        <text x="100" y="38" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="bold">INGESTION</text>
+        
+        <rect x="35" y="50" width="55" height="25" rx="4" fill="#292524" stroke="#78716c" strokeWidth="1" />
+        <text x="62" y="67" textAnchor="middle" fill="#d6d3d1" fontSize="8">App Event</text>
+        
+        <rect x="35" y="80" width="55" height="25" rx="4" fill="#292524" stroke="#78716c" strokeWidth="1" />
+        <text x="62" y="97" textAnchor="middle" fill="#d6d3d1" fontSize="8">TX Event</text>
+        
+        <rect x="110" y="65" width="55" height="30" rx="4" fill="#292524" stroke="#f59e0b" strokeWidth="1.5" />
+        <text x="137" y="84" textAnchor="middle" fill="#fbbf24" fontSize="8">Kafka</text>
+        
+        <line x1="90" y1="62" x2="110" y2="75" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="90" y1="92" x2="110" y2="82" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        
+        {/* Streaming Layer */}
+        <rect x="200" y="20" width="180" height="120" rx="8" fill="none" stroke="#22d3ee" strokeWidth="2" strokeDasharray="5,5" />
+        <text x="290" y="38" textAnchor="middle" fill="#67e8f9" fontSize="11" fontWeight="bold">STREAMING (sec-min)</text>
+        
+        <rect x="215" y="55" width="65" height="30" rx="4" fill="#292524" stroke="#22d3ee" strokeWidth="1.5" />
+        <text x="247" y="74" textAnchor="middle" fill="#67e8f9" fontSize="8">Flink</text>
+        
+        <rect x="300" y="45" width="65" height="25" rx="4" fill="#292524" stroke="#ef4444" strokeWidth="1" />
+        <text x="332" y="62" textAnchor="middle" fill="#fca5a5" fontSize="8">Redis</text>
+        
+        <rect x="300" y="80" width="65" height="25" rx="4" fill="#292524" stroke="#8b5cf6" strokeWidth="1" />
+        <text x="332" y="97" textAnchor="middle" fill="#c4b5fd" fontSize="8">Neo4j</text>
+        
+        <line x1="165" y1="80" x2="215" y2="70" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="280" y1="62" x2="300" y2="57" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="280" y1="78" x2="300" y2="88" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        
+        {/* Batch Layer */}
+        <rect x="200" y="160" width="180" height="100" rx="8" fill="none" stroke="#a78bfa" strokeWidth="2" strokeDasharray="5,5" />
+        <text x="290" y="178" textAnchor="middle" fill="#c4b5fd" fontSize="11" fontWeight="bold">BATCH (hours)</text>
+        
+        <rect x="215" y="195" width="65" height="30" rx="4" fill="#292524" stroke="#a78bfa" strokeWidth="1.5" />
+        <text x="247" y="214" textAnchor="middle" fill="#c4b5fd" fontSize="8">Spark</text>
+        
+        <rect x="300" y="195" width="65" height="30" rx="4" fill="#292524" stroke="#f472b6" strokeWidth="1" />
+        <text x="332" y="214" textAnchor="middle" fill="#f9a8d4" fontSize="8">Feast</text>
+        
+        <line x1="165" y1="95" x2="180" y2="140" stroke="#64748b" strokeWidth="1" />
+        <line x1="180" y1="140" x2="215" y2="195" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="280" y1="210" x2="300" y2="210" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        
+        {/* Inference Layer */}
+        <rect x="420" y="20" width="180" height="120" rx="8" fill="none" stroke="#10b981" strokeWidth="2" strokeDasharray="5,5" />
+        <text x="510" y="38" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">INFERENCE (&lt;100ms)</text>
+        
+        <rect x="435" y="55" width="70" height="35" rx="4" fill="#292524" stroke="#10b981" strokeWidth="1.5" />
+        <text x="470" y="77" textAnchor="middle" fill="#34d399" fontSize="8">Triton</text>
+        
+        <polygon points="555,72 525,52 525,92" fill="none" stroke="#fbbf24" strokeWidth="1.5" />
+        <text x="535" y="77" textAnchor="middle" fill="#fbbf24" fontSize="7">?</text>
+        
+        <line x1="365" y1="57" x2="410" y2="57" stroke="#64748b" strokeWidth="1" />
+        <line x1="410" y1="57" x2="435" y2="67" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="365" y1="92" x2="410" y2="92" stroke="#64748b" strokeWidth="1" />
+        <line x1="410" y1="92" x2="435" y2="80" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="505" y1="72" x2="525" y2="72" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        
+        {/* Outcomes Layer */}
+        <rect x="620" y="20" width="160" height="120" rx="8" fill="none" stroke="#ec4899" strokeWidth="2" strokeDasharray="5,5" />
+        <text x="700" y="38" textAnchor="middle" fill="#f472b6" fontSize="11" fontWeight="bold">OUTCOMES</text>
+        
+        <rect x="635" y="50" width="60" height="22" rx="4" fill="#7f1d1d" stroke="#ef4444" strokeWidth="1" />
+        <text x="665" y="65" textAnchor="middle" fill="#fca5a5" fontSize="8">Block</text>
+        <text x="715" y="65" fill="#64748b" fontSize="7">&gt;0.9</text>
+        
+        <rect x="635" y="78" width="60" height="22" rx="4" fill="#422006" stroke="#f59e0b" strokeWidth="1" />
+        <text x="665" y="93" textAnchor="middle" fill="#fbbf24" fontSize="8">Queue</text>
+        <text x="715" y="93" fill="#64748b" fontSize="7">0.4-0.9</text>
+        
+        <rect x="635" y="106" width="60" height="22" rx="4" fill="#052e16" stroke="#22c55e" strokeWidth="1" />
+        <text x="665" y="121" textAnchor="middle" fill="#86efac" fontSize="8">Approve</text>
+        <text x="715" y="121" fill="#64748b" fontSize="7">&lt;0.4</text>
+        
+        <line x1="555" y1="55" x2="600" y2="55" stroke="#64748b" strokeWidth="1" />
+        <line x1="600" y1="55" x2="635" y2="61" stroke="#ef4444" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="555" y1="72" x2="635" y2="89" stroke="#f59e0b" strokeWidth="1" markerEnd="url(#arrowhead-amber)" />
+        <line x1="555" y1="89" x2="600" y2="110" stroke="#64748b" strokeWidth="1" />
+        <line x1="600" y1="110" x2="635" y2="117" stroke="#22c55e" strokeWidth="1" markerEnd="url(#arrowhead-green)" />
+        
+        {/* Feedback Loop */}
+        <rect x="420" y="160" width="360" height="100" rx="8" fill="none" stroke="#06b6d4" strokeWidth="2" strokeDasharray="5,5" />
+        <text x="600" y="178" textAnchor="middle" fill="#22d3ee" fontSize="11" fontWeight="bold">FEEDBACK LOOP</text>
+        
+        <rect x="435" y="195" width="70" height="30" rx="4" fill="#292524" stroke="#06b6d4" strokeWidth="1" />
+        <text x="470" y="214" textAnchor="middle" fill="#22d3ee" fontSize="8">Analyst</text>
+        
+        <rect x="545" y="195" width="70" height="30" rx="4" fill="#292524" stroke="#8b5cf6" strokeWidth="1" />
+        <text x="580" y="214" textAnchor="middle" fill="#c4b5fd" fontSize="8">Labeling</text>
+        
+        <rect x="655" y="195" width="70" height="30" rx="4" fill="#292524" stroke="#10b981" strokeWidth="1" />
+        <text x="690" y="214" textAnchor="middle" fill="#34d399" fontSize="8">Retrain</text>
+        
+        <line x1="665" y1="100" x2="665" y2="160" stroke="#64748b" strokeWidth="1" />
+        <line x1="665" y1="160" x2="470" y2="160" stroke="#64748b" strokeWidth="1" />
+        <line x1="470" y1="160" x2="470" y2="195" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        
+        <line x1="505" y1="210" x2="545" y2="210" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        <line x1="615" y1="210" x2="655" y2="210" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead-pipe)" />
+        
+        <line x1="690" y1="195" x2="690" y2="160" stroke="#64748b" strokeWidth="1" />
+        <line x1="690" y1="160" x2="510" y2="160" stroke="#64748b" strokeWidth="1" />
+        <line x1="510" y1="160" x2="490" y2="140" stroke="#64748b" strokeWidth="1" />
+        <line x1="490" y1="140" x2="490" y2="90" stroke="#10b981" strokeWidth="1.5" markerEnd="url(#arrowhead-green)" />
+        
+        {/* Labels */}
+        <text x="115" y="150" fill="#64748b" fontSize="8" fontStyle="italic">Events flow in</text>
+        <text x="560" y="150" fill="#64748b" fontSize="8" fontStyle="italic">Scores flow out</text>
+        <text x="550" y="245" fill="#64748b" fontSize="8" fontStyle="italic">Labels improve model</text>
+      </svg>
+    </div>
+  </div>
+);
+
+// SVG Sequence Diagram - Federated Learning Pattern
+const FederatedLearningDiagram = () => (
+  <div className="rounded-lg overflow-hidden bg-slate-900/70 border border-slate-700/50">
+    <div className="px-4 py-2 bg-slate-800/50 border-b border-slate-700/50 flex items-center gap-2">
+      <span className="text-xs">📊</span>
+      <span className="text-xs text-slate-400">FedAvg Pattern for Identity Fraud</span>
+    </div>
+    <div className="p-4 overflow-x-auto">
+      <svg viewBox="0 0 600 400" className="w-full min-w-[500px]" style={{ minHeight: '350px' }}>
+        <defs>
+          <marker id="arrowhead-seq" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#64748b" />
+          </marker>
+          <marker id="arrowhead-seq-dash" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#94a3b8" />
+          </marker>
+        </defs>
+        
+        {/* Participant boxes */}
+        <rect x="80" y="20" width="80" height="35" rx="4" fill="#292524" stroke="#8b5cf6" strokeWidth="2" />
+        <text x="120" y="42" textAnchor="middle" fill="#c4b5fd" fontSize="10" fontWeight="bold">Central Server</text>
+        
+        <rect x="220" y="20" width="60" height="35" rx="4" fill="#292524" stroke="#22d3ee" strokeWidth="2" />
+        <text x="250" y="42" textAnchor="middle" fill="#67e8f9" fontSize="10" fontWeight="bold">Bank A</text>
+        
+        <rect x="340" y="20" width="60" height="35" rx="4" fill="#292524" stroke="#22d3ee" strokeWidth="2" />
+        <text x="370" y="42" textAnchor="middle" fill="#67e8f9" fontSize="10" fontWeight="bold">Bank B</text>
+        
+        <rect x="460" y="20" width="60" height="35" rx="4" fill="#292524" stroke="#22d3ee" strokeWidth="2" />
+        <text x="490" y="42" textAnchor="middle" fill="#67e8f9" fontSize="10" fontWeight="bold">Bank C</text>
+        
+        {/* Lifelines */}
+        <line x1="120" y1="55" x2="120" y2="380" stroke="#64748b" strokeWidth="1" strokeDasharray="4,4" />
+        <line x1="250" y1="55" x2="250" y2="380" stroke="#64748b" strokeWidth="1" strokeDasharray="4,4" />
+        <line x1="370" y1="55" x2="370" y2="380" stroke="#64748b" strokeWidth="1" strokeDasharray="4,4" />
+        <line x1="490" y1="55" x2="490" y2="380" stroke="#64748b" strokeWidth="1" strokeDasharray="4,4" />
+        
+        {/* Step 1: Distribute Global Model v1 */}
+        <line x1="120" y1="80" x2="250" y2="80" stroke="#8b5cf6" strokeWidth="1.5" markerEnd="url(#arrowhead-seq)" />
+        <line x1="120" y1="95" x2="370" y2="95" stroke="#8b5cf6" strokeWidth="1.5" markerEnd="url(#arrowhead-seq)" />
+        <line x1="120" y1="110" x2="490" y2="110" stroke="#8b5cf6" strokeWidth="1.5" markerEnd="url(#arrowhead-seq)" />
+        <text x="30" y="95" fill="#c4b5fd" fontSize="9">Distribute</text>
+        <text x="30" y="107" fill="#c4b5fd" fontSize="9">Model v1</text>
+        
+        {/* Local Training Box */}
+        <rect x="210" y="130" width="310" height="70" rx="4" fill="none" stroke="#10b981" strokeWidth="1" strokeDasharray="3,3" />
+        <text x="365" y="145" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="bold">LOCAL TRAINING (parallel)</text>
+        
+        {/* Self-loops for training */}
+        <path d="M 260 160 C 280 150, 290 150, 290 165 C 290 175, 280 180, 260 170" fill="none" stroke="#22d3ee" strokeWidth="1" />
+        <text x="250" y="185" textAnchor="middle" fill="#67e8f9" fontSize="7">Train on</text>
+        <text x="250" y="193" textAnchor="middle" fill="#67e8f9" fontSize="7">private data</text>
+        
+        <path d="M 380 160 C 400 150, 410 150, 410 165 C 410 175, 400 180, 380 170" fill="none" stroke="#22d3ee" strokeWidth="1" />
+        <text x="370" y="185" textAnchor="middle" fill="#67e8f9" fontSize="7">Train on</text>
+        <text x="370" y="193" textAnchor="middle" fill="#67e8f9" fontSize="7">private data</text>
+        
+        <path d="M 500 160 C 520 150, 530 150, 530 165 C 530 175, 520 180, 500 170" fill="none" stroke="#22d3ee" strokeWidth="1" />
+        <text x="490" y="185" textAnchor="middle" fill="#67e8f9" fontSize="7">Train on</text>
+        <text x="490" y="193" textAnchor="middle" fill="#67e8f9" fontSize="7">private data</text>
+        
+        {/* Step 2: Send Gradients */}
+        <line x1="250" y1="220" x2="120" y2="235" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#arrowhead-seq-dash)" />
+        <line x1="370" y1="235" x2="120" y2="250" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#arrowhead-seq-dash)" />
+        <line x1="490" y1="250" x2="120" y2="265" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="5,3" markerEnd="url(#arrowhead-seq-dash)" />
+        <text x="30" y="245" fill="#fbbf24" fontSize="9">Gradients</text>
+        <text x="30" y="257" fill="#fbbf24" fontSize="9">(NOT data)</text>
+        
+        {/* Privacy callout */}
+        <rect x="170" y="270" width="140" height="25" rx="4" fill="#7f1d1d" stroke="#ef4444" strokeWidth="1" />
+        <text x="240" y="287" textAnchor="middle" fill="#fca5a5" fontSize="8">🔒 Raw data never leaves bank</text>
+        
+        {/* Step 3: Aggregate */}
+        <path d="M 110 300 C 80 310, 80 320, 110 330" fill="none" stroke="#8b5cf6" strokeWidth="1.5" />
+        <text x="60" y="320" fill="#c4b5fd" fontSize="8">Aggregate</text>
+        
+        {/* Step 4: Distribute v2 */}
+        <line x1="120" y1="340" x2="250" y2="340" stroke="#10b981" strokeWidth="1.5" markerEnd="url(#arrowhead-seq)" />
+        <line x1="120" y1="355" x2="370" y2="355" stroke="#10b981" strokeWidth="1.5" markerEnd="url(#arrowhead-seq)" />
+        <line x1="120" y1="370" x2="490" y2="370" stroke="#10b981" strokeWidth="1.5" markerEnd="url(#arrowhead-seq)" />
+        <text x="30" y="355" fill="#34d399" fontSize="9">Distribute</text>
+        <text x="30" y="367" fill="#34d399" fontSize="9">Model v2</text>
+        
+        {/* Legend */}
+        <rect x="540" y="80" width="55" height="80" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1" />
+        <text x="567" y="95" textAnchor="middle" fill="#94a3b8" fontSize="7" fontWeight="bold">LEGEND</text>
+        <line x1="547" y1="107" x2="563" y2="107" stroke="#8b5cf6" strokeWidth="1.5" />
+        <text x="567" y="110" fill="#94a3b8" fontSize="6">Model</text>
+        <line x1="547" y1="122" x2="563" y2="122" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="3,2" />
+        <text x="567" y="125" fill="#94a3b8" fontSize="6">Gradients</text>
+        <line x1="547" y1="137" x2="563" y2="137" stroke="#10b981" strokeWidth="1.5" />
+        <text x="567" y="140" fill="#94a3b8" fontSize="6">Updated</text>
+        <text x="555" y="155" fill="#64748b" fontSize="6" fontStyle="italic">Repeat</text>
+      </svg>
+    </div>
   </div>
 );
 
@@ -1074,44 +1298,7 @@ const IdentityFraudFirstPrinciplesGuide = ({ onBack }) => {
           Feature Freshness Architecture (Lambda Pattern)
         </h3>
         
-        <MermaidDiagram title="Identity Fraud Detection Pipeline">
-{`flowchart TB
-    subgraph Ingestion
-        APP[Application Event] --> KAFKA[Kafka Topic]
-        TX[Transaction Event] --> KAFKA
-        AUTH[Auth Event] --> KAFKA
-    end
-    
-    subgraph Streaming Layer [Near Real-Time: seconds-minutes]
-        KAFKA --> FLINK[Apache Flink]
-        FLINK --> |Velocity Features| REDIS[Redis Feature Store]
-        FLINK --> |Graph Updates| NEO4J[Neo4j Graph DB]
-    end
-    
-    subgraph Batch Layer [Hours]
-        KAFKA --> SPARK[Spark/Databricks]
-        SPARK --> |Historical Aggregates| FEAST[Feast Offline Store]
-        SPARK --> |Account Tenure| FEAST
-    end
-    
-    subgraph Inference [< 100ms]
-        REDIS --> TRITON[Triton Model Server]
-        NEO4J --> |GNN Embeddings| TRITON
-        TRITON --> |Score| DECISION{Threshold}
-    end
-    
-    subgraph Outcomes
-        DECISION --> |>0.9| BLOCK[Auto Block]
-        DECISION --> |0.4-0.9| QUEUE[Analyst Queue]
-        DECISION --> |<0.4| APPROVE[Auto Approve]
-    end
-    
-    subgraph Feedback Loop
-        QUEUE --> ANALYST[Analyst Review]
-        ANALYST --> |Label| TRAINING[Retraining Pipeline]
-        TRAINING --> TRITON
-    end`}
-        </MermaidDiagram>
+        <PipelineDiagram />
         
         <div className="mt-4 grid md:grid-cols-3 gap-4">
           <div className="bg-slate-900/50 rounded-lg p-4">
@@ -1149,32 +1336,7 @@ const IdentityFraudFirstPrinciplesGuide = ({ onBack }) => {
             raw data sharing faces regulatory and competitive barriers.
           </p>
           
-          <MermaidDiagram title="FedAvg Pattern for Identity Fraud">
-{`sequenceDiagram
-    participant S as Central Server
-    participant B1 as Bank A
-    participant B2 as Bank B
-    participant B3 as Bank C
-    
-    S->>B1: Distribute Global Model v1
-    S->>B2: Distribute Global Model v1
-    S->>B3: Distribute Global Model v1
-    
-    par Local Training
-        B1->>B1: Train on Private Data
-        B2->>B2: Train on Private Data
-        B3->>B3: Train on Private Data
-    end
-    
-    B1-->>S: Send Gradients (NOT raw data)
-    B2-->>S: Send Gradients (NOT raw data)
-    B3-->>S: Send Gradients (NOT raw data)
-    
-    S->>S: Aggregate (weighted by dataset size)
-    S->>B1: Distribute Global Model v2
-    S->>B2: Distribute Global Model v2
-    S->>B3: Distribute Global Model v2`}
-          </MermaidDiagram>
+          <FederatedLearningDiagram />
           
           <div className="grid md:grid-cols-2 gap-4 mt-4">
             <div className="bg-slate-800/50 rounded-lg p-4">
